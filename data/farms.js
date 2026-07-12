@@ -548,7 +548,7 @@ window.FARMS = [
     varieties: ["Typica Mejorado", "Gesha", "Sidra"],
     processes: ["ナチュラル", "ウォッシュト", "嫌気性発酵"],
     harvest: [6, 9],
-    cupNotes: "Juan Peña。エクアドル スペシャルティの先駆者。",
+    cupNotes: "フローラルで甘く複雑。Typica Mejorado や Sidra の評価を世界に広めた。",
     awards: [],
     sns: { instagram: "haciendalapapayaec" },
     languages: ["スペイン語", "英語"],
@@ -1041,3 +1041,44 @@ window.FARMS = [
     directTrade: false, importersJP: [], certifications: ["Fairtrade", "Organic", "Rainforest Alliance"], verified: false
   }
 ];
+
+/*
+ * 農園のストーリー（歴史・コーヒーを始めた経緯）
+ * 確認できた事実のみ記載。農園IDをキーに追記してください。
+ */
+window.FARM_STORIES = {
+  "hacienda-la-esmeralda": "ボケテのペテルソン家の農園。2004年のBest of Panamaでこの農園のゲイシャが世界に見出され、スペシャルティコーヒーの歴史を変えた。",
+  "finca-deborah": "2008年、Jamison Savageがボルカンの高地に開園。2016年には同農園のウォッシュト・ゲイシャを使ったBerg WuがWBC（世界バリスタ選手権）で優勝した。",
+  "gesha-village": "ゲイシャ種のルーツとされるゴリ・ゲシャの森の近くに、Adam OvertonとRachel Samuelが開いたエステート。Gesha 1931など原種系の品種を栽培する。",
+  "hacienda-la-papaya": "元バラ農家のJuan Peñaが2009年に転身して開園。2014年の国際市場デビュー以降、エクアドルのスペシャルティコーヒーを世界地図に載せた立役者。",
+  "las-lajas": "3世代続くChacón家のオーガニック・マイクロミル。中米でいち早くハニー/ナチュラル精製に取り組んだパイオニアとして知られる。",
+  "el-paraiso": "Bermúdez家の農園。バイオリアクターを使った温度制御発酵（サーマルショック等）を開発し、コロンビアの精製革新を象徴する存在になった。",
+  "el-vergel-estate": "Bayter家の農園。日本の麹を使ったkOJI発酵をコロンビアでいち早く導入した実験派として知られる。",
+  "daye-bensa": "1996年にDukamo兄弟がシダマ・ベンサで創業。75の洗浄場を運営し、COEエチオピアを2020年から3年連続で制した。",
+  "long-miles-coffee": "米国出身のCarlson夫妻がブルンジに移住して始めたプロジェクト。5,500を超える小規模生産者と洗浄場を軸に協働する。",
+  "buf-coffee": "Epiphanie Mukashyakaが設立した女性経営のカンパニー。ルワンダ・スペシャルティの再興を牽引してきた存在。",
+  "kotowa-coffee": "1913年創業、ボケテ最古参のひとつ。DuncanからKoyner家へと受け継がれてきた。",
+  "janson-coffee": "1926年、スウェーデンからの移住者Janson家がボルカン一帯を開拓したことに始まる家族経営の農園。",
+  "miyaide": "2007年に徳之島で開園。森を伐らずに木々の間で育てるアグロフォレストリーで、約2,500本を無農薬栽培する。",
+  "matayoshi": "沖縄本島北部・やんばるの森の観光農園。コーヒーの収穫から焙煎までを体験できる、国産コーヒーの入り口的存在。",
+  "aida-batlle": "5世代続くコーヒー家系に生まれたAida Batlle。カスカラ（コーヒーチェリーのお茶）を世界に広めた人物としても知られる。",
+  "qima-coffee": "コーヒー発祥の地イエメンの再興を掲げるプロジェクト。DNA解析により新系統「Yemenia」を発見したことで注目を集めた。",
+  "inmaculada-coffee": "Merizalde家がカリ近郊の高地で運営。EugenioidesやSudan Rumeなど超希少種のコレクションは世界のバリスタ大会の常連。"
+};
+
+/*
+ * 輸出ルート（判明分のみ）。農園ID → エクスポーター名
+ */
+window.FARM_EXPORTERS = {
+  "hacienda-la-papaya": "CafExporto",
+  "finca-deborah": "Savage Coffees",
+  "daye-bensa": "自社輸出（Daye Bensa Coffee Export）",
+  "testi-coffee": "自社輸出（Testi Trading）",
+  "buf-coffee": "自社輸出（Buf Coffee）",
+  "muraho-trading": "自社輸出（Muraho Trading）",
+  "baho-coffee": "自社輸出（Baho Coffee）",
+  "carmo-coffees": "自社輸出（Carmo Coffees）",
+  "sancoffee": "自社輸出（Sancoffee）",
+  "pergamino-cafe": "自社輸出（Pergamino）",
+  "qima-coffee": "自社輸出（Qima Coffee）"
+};

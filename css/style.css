@@ -391,11 +391,28 @@ body::after {
 .modal-hd h2, .modal-hd .m-producer { text-shadow: 0 1px 12px rgba(0,0,0,.55); }
 .modal-hd .m-producer { color: #cfc3ab; }
 
+/* ---------- 農園のストーリー・流通ルート ---------- */
+.m-story { font-size: 14.5px; line-height: 1.85; color: var(--ink); }
+.route { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.route .rt { flex: 1; min-width: 140px; background: var(--bg-soft); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 13px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+.route .rt i { display: block; font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--ink-mute); margin-bottom: 4px; }
+.route .arr { align-self: center; color: var(--ink-faint); flex: none; }
+
+/* ---------- 取扱先の逆引きビュー ---------- */
+.buyer-card { padding: 20px 22px 16px; cursor: default; }
+.bc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.bc-farms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+.bc-farm { font-size: 12.5px; font-weight: 500; color: var(--gold-soft); background: var(--gold-bg); border: 1px solid rgba(215,162,75,.25); padding: 5px 11px; border-radius: 999px; transition: all .14s; }
+.bc-farm:hover { background: var(--gold); color: #171203; }
+
 @media (max-width: 560px) {
   .toolbar { position: static; border-radius: 16px; }
   .searchbar kbd { display: none; }
   .aurora span { filter: blur(70px); }
   .card-photo { height: 136px; }
+  .route { flex-direction: column; }
+  .route .arr { transform: rotate(90deg); align-self: flex-start; margin-left: 18px; }
+  .nav button { padding: 8px 9px; font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .aurora span, .grid .card, .modal { animation: none !important; }

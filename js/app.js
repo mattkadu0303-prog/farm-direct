@@ -277,7 +277,10 @@
       if (q) {
         var hay = [f.name, f.producer, f.region, f.country, f.cupNotes,
                    (f.varieties || []).join(" "), (f.processes || []).join(" "),
-                   (f.importersJP || []).join(" ")].join(" ").toLowerCase();
+                   (f.importersJP || []).join(" "),
+                   (f.awards || []).join(" "),
+                   (f.buyers || []).map(function (b) { return b.name; }).join(" "),
+                   ((window.FARM_STORIES || {})[f.id] || "")].join(" ").toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -373,6 +376,19 @@
     var grid = document.getElementById("grid");
     var rc = document.getElementById("result-count");
 
+    // 取扱先の逆引きビュー（お店 → 扱っている農園）
+    var isBuyers = state.view === "buyers";
+    var filtersEl = document.querySelector(".filters");
+    var tbRight = document.querySelector(".toolbar-right");
+    if (filtersEl) filtersEl.style.display = isBuyers ? "none" : "";
+    if (tbRight) tbRight.style.display = isBuyers ? "none" : "";
+    if (isBuyers) {
+      document.getElementById("map-wrap").style.display = "none";
+      grid.style.display = "";
+      renderBuyersView(grid, rc);
+      return;
+    }
+
     var anyFilter = state.q || state.country || state.process || state.variety || state.seasonNow || state.directOnly;
     document.getElementById("btn-clear").style.display = anyFilter ? "" : "none";
 
@@ -400,6 +416,39 @@
     for (var i = 0; i < grid.children.length; i++) {
       grid.children[i].style.animationDelay = Math.min(i, 12) * 35 + "ms";
     }
+  }
+
+  // ---- 取扱先の逆引きビュー（ビアバーのタップ検索的な、お店→農園の逆引き） ----
+  function renderBuyersView(grid, rc) {
+    var idx = {};
+    FARMS.forEach(function (f) {
+      (f.buyers || []).forEach(function (b) {
+        if (!idx[b.name]) idx[b.name] = { name: b.name, type: b.type || "", url: b.url || "", ig: b.ig || "", farms: [] };
+        idx[b.name].farms.push(f);
+      });
+    });
+    var list = Object.keys(idx).map(function (k) { return idx[k]; });
+    list.sort(function (a, b) { return b.farms.length - a.farms.length || a.name.localeCompare(b.name, "ja"); });
+    rc.innerHTML = '取扱先 <b>' + list.length + '</b> 件 — お店から扱っている農園を逆引き';
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h4>取扱先が未登録です</h4><p>farms.js の buyers に追加すると、ここに表示されます。</p></div>';
+      return;
+    }
+    grid.innerHTML = list.map(function (b) {
+      var farmChips = b.farms.map(function (f) {
+        return '<button class="bc-farm" onclick="App.open(\'' + f.id + '\')">' + escHtml(f.name) + '</button>';
+      }).join("");
+      var links = "";
+      if (b.ig) links += '<a class="buy-link" href="https://instagram.com/' + escHtml(b.ig) + '" target="_blank" rel="noopener">' + ICON.instagram + 'Instagram</a>';
+      if (b.url) links += '<a class="buy-link primary" href="' + escHtml(b.url) + '" target="_blank" rel="noopener">' + LINKOUT + 'サイト</a>';
+      return '<article class="card buyer-card">' +
+        '<div class="bc-head"><h3 class="card-name" style="font-size:20px">' + escHtml(b.name) + '</h3><span class="buy-type">' + escHtml(b.type) + '</span></div>' +
+        '<p class="card-producer">扱っている農園 ' + b.farms.length + ' 件（クリックで詳細）</p>' +
+        '<div class="bc-farms">' + farmChips + '</div>' +
+        '<div class="card-foot">' + links + '</div>' +
+      '</article>';
+    }).join("");
+    for (var i = 0; i < grid.children.length; i++) grid.children[i].style.animationDelay = Math.min(i, 12) * 35 + "ms";
   }
 
   // ---- 絞り込み中タグ（ワンタップで解除） ----
@@ -553,6 +602,26 @@
         '<div class="ch-block"><span class="ch-head">国内で探せる共通チャネル</span><div class="ch-grid">' + channelChips + '</div></div>' +
       '</div>';
 
+    // 農園のストーリー（あれば）
+    var story = (window.FARM_STORIES || {})[f.id] || f.story || "";
+    var storySection = story
+      ? '<div class="m-section"><h4>農園のストーリー</h4><p class="m-story">' + escHtml(story) + '</p></div>'
+      : "";
+
+    // 流通ルート（生産 → 輸出 → 国内取扱）
+    var exp = (window.FARM_EXPORTERS || {})[f.id] || f.exporter || "";
+    var bNames = bs.map(function (b) { return b.name; });
+    var lastStep = bNames.length ? bNames.join("・") : "TYPICA・商社の共通チャネルで確認";
+    var routeSteps = (f.countryCode === "JP")
+      ? [["生産", f.producer || f.name], ["国内流通・直販", lastStep]]
+      : [["生産", f.producer || f.name], ["輸出", exp || "未確認"], ["日本での取扱", lastStep]];
+    var routeInner = routeSteps.map(function (s) {
+      return '<span class="rt"><i>' + s[0] + '</i>' + escHtml(s[1]) + '</span>';
+    }).join('<span class="arr">→</span>');
+    var routeSection =
+      '<div class="m-section"><h4>流通ルート</h4><div class="route">' + routeInner + '</div>' +
+      '<p class="lot-note">流通の透明性のための表示です。「未確認」の区間は判明し次第更新します。</p></div>';
+
     var noteVal = notes[f.id] || "";
 
     var html = '' +
@@ -570,10 +639,12 @@
       '<div class="modal-body">' +
         '<div class="spec-grid">' + specHtml + '</div>' +
         '<div class="m-section"><h4>カップの特徴</h4><p class="m-notes">' + escHtml(f.cupNotes || "—") + '</p></div>' +
+        storySection +
         '<div class="m-section"><h4>精製</h4><div class="m-tags">' + (procTags || "—") + '</div></div>' +
         '<div class="m-section"><h4>品種</h4><div class="m-tags">' + (varTags || "—") + '</div></div>' +
         awards + certs +
         lotsSection +
+        routeSection +
         buyersSection +
         '<div class="m-section"><h4>農園へ直接コンタクト <span style="color:var(--ink-mute);font-weight:500;text-transform:none;letter-spacing:0"> ・ 対応言語: ' + escHtml((f.languages || []).join("・") || "—") + '</span></h4>' +
           '<div class="sns-row">' + snsRow + '</div>' + verifyNote + '</div>' +
@@ -618,6 +689,8 @@
       state.view = v;
       document.getElementById("nav-all").classList.toggle("active", v === "all");
       document.getElementById("nav-fav").classList.toggle("active", v === "fav");
+      var nb = document.getElementById("nav-buyers");
+      if (nb) nb.classList.toggle("active", v === "buyers");
       window.scrollTo({ top: 0, behavior: "smooth" });
       render();
     },
@@ -692,6 +765,7 @@
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
+      setTimeout(function () { b.textContent = target; }, 1500);
     });
   })();
 
