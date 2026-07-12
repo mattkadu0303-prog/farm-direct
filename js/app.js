@@ -519,7 +519,7 @@
       lotsSection =
         '<div class="m-section"><h4>取引可能な豆 ・ 取扱ロット <span class="lot-updated">最終更新 ' + LOTS_UPDATED + '</span></h4>' +
           '<div class="lot-list">' + lotRows + '</div>' +
-          '<p class="lot-note">在庫と価格はリンク先でご確認ください。ロットは収穫年や入荷で入れ替わります。</p>' +
+          '<p class="lot-note">「在庫を見る」はショップ内検索または商品一覧に飛びます。検索結果が空の場合は売り切れ・シーズン外です。ロットは収穫年や入荷で入れ替わります。</p>' +
         '</div>';
     } else {
       lotsSection =

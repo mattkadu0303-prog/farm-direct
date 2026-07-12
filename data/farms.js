@@ -87,9 +87,9 @@ window.FARMS = [
       { name: "農園直営グリーンストア", type: "農園直営", url: "https://shop.haciendaesmeralda.com/", ig: "" }
     ],
     lots: [
-      { name: "Esmeralda Especial", process: "ウォッシュト / ナチュラル", url: "https://shop.haciendaesmeralda.com/" },
-      { name: "Private Collection", process: "ウォッシュト", url: "https://shop.haciendaesmeralda.com/" },
-      { name: "El Velo Geisha", process: "ナチュラル", url: "https://shop.haciendaesmeralda.com/" }
+      { name: "Esmeralda Especial", process: "ウォッシュト / ナチュラル", url: "https://shop.haciendaesmeralda.com/search?q=especial" },
+      { name: "Private Collection", process: "ウォッシュト", url: "https://shop.haciendaesmeralda.com/search?q=private+collection" },
+      { name: "El Velo Geisha", process: "ナチュラル", url: "https://shop.haciendaesmeralda.com/search?q=velo" }
     ],
     languages: ["スペイン語", "英語"],
     directTrade: true,
@@ -175,9 +175,9 @@ window.FARMS = [
       { name: "銀河コーヒー", type: "ロースター", url: "https://shop.ginga.coffee/", ig: "" }
     ],
     lots: [
-      { name: "Gori Gesha", process: "ナチュラル / ウォッシュト", url: "https://todencoffee.com/coffeebeans/" },
-      { name: "Gesha 1931", process: "ナチュラル / ウォッシュト", url: "https://todencoffee.com/coffeebeans/" },
-      { name: "Illubabor Forest", process: "ウォッシュト", url: "https://todencoffee.com/coffeebeans/" },
+      { name: "Gori Gesha", process: "ナチュラル / ウォッシュト", url: "https://todencoffee.com/?s=gori+gesha" },
+      { name: "Gesha 1931", process: "ナチュラル / ウォッシュト", url: "https://todencoffee.com/?s=gesha+1931" },
+      { name: "Illubabor Forest", process: "ウォッシュト", url: "https://todencoffee.com/?s=illubabor" },
       { name: "Chaka (Estate Blend)", process: "ナチュラル", url: "https://shop.ginga.coffee/" }
     ],
     languages: ["英語", "アムハラ語"],
@@ -262,8 +262,8 @@ window.FARMS = [
     lots: [
       { name: "Sweet Yellow", process: "ナチュラル", url: "https://ogawa-pro.jp/" },
       { name: "Reserve", process: "パルプドナチュラル", url: "https://ogawa-pro.jp/" },
-      { name: "Full Bloom", process: "ナチュラル", url: "https://rec-coffee.com/pages/daterra-coffee" },
-      { name: "Sunrise", process: "ナチュラル", url: "https://rec-coffee.com/pages/daterra-coffee" }
+      { name: "Full Bloom", process: "ナチュラル", url: "https://rec-coffee.com/search?q=daterra" },
+      { name: "Sunrise", process: "ナチュラル", url: "https://rec-coffee.com/search?q=daterra" }
     ],
     languages: ["ポルトガル語", "英語"],
     directTrade: true,
