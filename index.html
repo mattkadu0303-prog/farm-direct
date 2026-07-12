@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Direct — 生豆農園ダイレクトリー</title>
+  <meta name="description" content="コーヒー生豆農園のプロフィールとSNS連絡先を集めた、ロースターのためのダイレクトリー。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" onclick="App.goHome();return false;">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21c0-6 2-9 5-9s5 3 5 9"/><path d="M12 12c0-4-1.5-7-4-9M12 12c0-4 1.5-7 4-9"/></svg>
+        </span>
+        <span><span class="bt">Farm Direct</span><small>Green Coffee Growers</small></span>
+      </a>
+      <nav class="nav">
+        <button id="nav-all" class="active" onclick="App.setView('all')">農園を探す</button>
+        <button id="nav-fav" onclick="App.setView('fav')">お気に入り<span class="badge" id="fav-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <p class="eyebrow">Coffee Producer Directory</p>
+      <h1>農園と、<em>まっすぐ</em>つながる。</h1>
+      <p>世界の生豆生産者のプロフィールと SNS 連絡先を一箇所に。気になる農園に、その場からコンタクト。</p>
+      <div class="searchbar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+        <input id="search" type="text" placeholder="農園名・生産者・地域・品種で検索" autocomplete="off" />
+        <button class="clear" id="search-clear" style="display:none" aria-label="検索をクリア" onclick="App.clearSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <kbd aria-hidden="true">/</kbd>
+        <button class="go" onclick="App.focusSearch()">検索</button>
+      </div>
+      <p class="stats" id="hero-stats"></p>
+    </div>
+  </section>
+
+  <section class="filters">
+    <div class="wrap">
+      <div class="filter-groups" id="filter-groups"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="result-count" id="result-count"></div>
+      <div class="toolbar-right">
+        <button class="btn-clear" id="btn-clear" onclick="App.clearFilters()" style="display:none;">条件をクリア</button>
+        <div class="view-toggle">
+          <button id="lay-list" class="on" onclick="App.setLayout('list')" title="リスト表示">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>リスト
+          </button>
+          <button id="lay-map" onclick="App.setLayout('map')" title="地図表示">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>マップ
+          </button>
+        </div>
+        <div class="select-wrap">
+          <select id="sort" onchange="App.render()">
+            <option value="name">名前順</option>
+            <option value="harvest">収穫期が近い順</option>
+            <option value="country">国順</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="active-filters" id="active-filters"></div>
+    <div class="grid" id="grid"></div>
+    <div id="map-wrap" style="display:none;"><div id="map"></div></div>
+  </main>
+
+  <button class="to-top" id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="ページ上部へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><b style="color:var(--ink-soft);font-family:var(--serif);font-weight:500;">Farm Direct</b> — ロースターのための生豆農園ダイレクトリー<br />
+      掲載の連絡先は公開情報のリンク集です。取引前に必ず各農園の公式アカウントで確認してください。<br />
+      <span style="font-size:11.5px;">写真は産地の雰囲気を伝えるイメージです（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>）。実際の各農園の写真ではありません。</span></p>
+    </div>
+  </footer>
+
+  <div class="modal-back" id="modal-back" onclick="App.closeModalBg(event)">
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="data/farms.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
