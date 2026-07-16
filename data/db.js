@@ -71,7 +71,43 @@ window.DB = {
     { id: "ent-cgle-potosi",   type: "farm",    name: "Finca Potosí (CGLE)",   aliases: ["ポトシ農園", "エステートポトシ", "CGLE"], country: "コロンビア", region: "Valle del Cauca / Caicedonia", farmId: "cafe-granja-la-esperanza" },
     { id: "ent-las-margaritas", type: "farm",   name: "Finca Las Margaritas (CGLE)", aliases: ["ラス・マルガリータス農園", "ラスマルガリータス", "CGLE"], country: "コロンビア", region: "Valle del Cauca / Caicedonia", farmId: "cafe-granja-la-esperanza" },
     { id: "ent-el-diviso",     type: "farm",    name: "Finca El Diviso",       aliases: ["エルディビゾ", "エル・ディビソ", "El Diviso"], country: "コロンビア", region: "Huila / Pitalito", farmId: null },
-    { id: "ent-la-hoya",       type: "farm",    name: "ラ・ホーヤ農園",         aliases: ["La Hoya", "ラホーヤ"], country: "コロンビア", region: "Nariño", farmId: null }
+    { id: "ent-la-hoya",       type: "farm",    name: "ラ・ホーヤ農園",         aliases: ["La Hoya", "ラホーヤ"], country: "コロンビア", region: "Nariño", farmId: null },
+
+    /* ---- 収集ラン #2: 海ノ向こうコーヒー 中南米・アフリカ・アジア（2026-07-03） ---- */
+    { id: "ent-el-molito",     type: "farm",     name: "エル・モリート農園",      aliases: ["エルモリート"], country: "グアテマラ", region: "—", farmId: null },
+    { id: "ent-esvin-vasquez", type: "producer", name: "エスヴィン・バスケス",    aliases: ["Esvin Vasquez", "エスビン・バスケス"], country: "グアテマラ", region: "Nuevo Oriente", farmId: null },
+    { id: "ent-fjo-salchi",    type: "farm",     name: "FJO サルチ農園",          aliases: ["FJO Salchi", "サルチ"], country: "コスタリカ", region: "West Valley", farmId: null },
+    { id: "ent-patalillo",     type: "farm",     name: "パタリージョ農園",        aliases: ["Patalillo"], country: "コスタリカ", region: "—", farmId: null },
+    { id: "ent-chaparral",     type: "farm",     name: "チャパラル農園",          aliases: ["Chaparral"], country: "コスタリカ", region: "—", farmId: null },
+    { id: "ent-bela-vista",    type: "farm",     name: "ベラビスタ農園",          aliases: ["Bela Vista", "ベラ・ビスタ"], country: "ブラジル", region: "南ミナス", farmId: null },
+    { id: "ent-vista-alegre",  type: "farm",     name: "ビスタアレグレ農園",      aliases: ["Vista Alegre"], country: "ブラジル", region: "—", farmId: null },
+    { id: "ent-morro-alto",    type: "farm",     name: "モロアルト農園",          aliases: ["Morro Alto", "ハロルドさん"], country: "ブラジル", region: "南ミナス", farmId: null },
+    { id: "ent-humure",        type: "station",  name: "Humure",                  aliases: ["フムレ", "Baho Humure"], country: "ルワンダ", region: "—", farmId: "baho-coffee" },
+    { id: "ent-ngoma",         type: "station",  name: "Ngoma",                   aliases: ["ンゴマ", "Baho Ngoma"], country: "ルワンダ", region: "—", farmId: "baho-coffee" },
+    { id: "ent-tuk",           type: "station",  name: "TUK 農協",                aliases: ["TUK", "TUKコーポラティブ", "ウーマンコーヒー TUK"], country: "ルワンダ", region: "—", farmId: null },
+    { id: "ent-kajabure",      type: "station",  name: "カジャブーレ",            aliases: ["Kajabure"], country: "ブルンジ", region: "—", farmId: null },
+    { id: "ent-san-ramon",     type: "farm",     name: "サンラモン農園",          aliases: ["San Ramon"], country: "エルサルバドル", region: "—", farmId: null },
+    { id: "ent-puerto-arturo", type: "farm",     name: "プエルトアルトゥーロ農園", aliases: ["Puerto Arturo"], country: "エルサルバドル", region: "—", farmId: null },
+    { id: "ent-taramancas",    type: "farm",     name: "タラマンカス農園",        aliases: ["Taramancas"], country: "パナマ", region: "—", farmId: null },
+    { id: "ent-adwin",         type: "producer", name: "アドウィン",              aliases: ["アドウィンさん"], country: "インドネシア", region: "Aceh", farmId: null },
+    { id: "ent-jabahal",       type: "farm",     name: "ジャバハル",              aliases: ["Java Halu", "ジャバ ハル"], country: "インドネシア", region: "West Java", farmId: null },
+    { id: "ent-simalen",       type: "farm",     name: "シマレン農園",            aliases: ["Simalen"], country: "インドネシア", region: "Sumatra", farmId: null },
+    { id: "ent-insrit",        type: "producer", name: "インスリット",            aliases: ["インスリットさん", "トンナム"], country: "タイ", region: "Doi Pangkhon", farmId: null },
+    { id: "ent-nawin",         type: "producer", name: "ナーウィン",              aliases: ["ナーウィンさん"], country: "タイ", region: "Mae Suai", farmId: null },
+    { id: "ent-sue",           type: "producer", name: "スエ（レイジーマン）",    aliases: ["スエさん", "レイジーマン"], country: "タイ", region: "—", farmId: null },
+    { id: "ent-mae-lak",       type: "producer", name: "メーラーク",              aliases: ["Mae Lak"], country: "タイ", region: "Doi Pangkhon", farmId: null },
+    { id: "ent-eliza",         type: "farm",     name: "エリザ農園",              aliases: ["Eliza"], country: "エクアドル", region: "—", farmId: null },
+    { id: "ent-el-dorado-ec",  type: "farm",     name: "エル・ドラド農園",        aliases: ["El Dorado", "エルドラド"], country: "エクアドル", region: "—", farmId: null },
+    { id: "ent-lugmapata",     type: "farm",     name: "Lugmapata",               aliases: ["ルグマパタ農園", "ルグマパタ"], country: "エクアドル", region: "Chimborazo", farmId: null },
+    { id: "ent-cofradia",      type: "farm",     name: "コフラディア農園",        aliases: ["Cofradia", "コフラディア"], country: "エクアドル", region: "—", farmId: null },
+    { id: "ent-el-amarillo",   type: "farm",     name: "エル・アマリージョ農園",  aliases: ["El Amarillo"], country: "エクアドル", region: "Galápagos", farmId: null },
+    { id: "ent-vinka",         type: "farm",     name: "ビンカ農園",              aliases: ["Vinka"], country: "エクアドル", region: "—", farmId: null },
+    { id: "ent-dolcecafe",     type: "farm",     name: "ドルチェカフェ農園",      aliases: ["Dulce Cafe", "ハビエル・カストロ"], country: "エクアドル", region: "—", farmId: null },
+    { id: "ent-chirinos",      type: "station",  name: "Chirinos 農協",           aliases: ["チリノス", "チリノス組合", "La Prosperidad de Chirinos"], country: "ペルー", region: "Cajamarca / San Ignacio", farmId: null },
+    { id: "ent-congoni",       type: "farm",     name: "コンゴニ農園",            aliases: ["Congoni", "アガワルファミリー"], country: "タンザニア", region: "Kilimanjaro / Ngorongoro", farmId: null },
+    { id: "ent-kanyobu",       type: "station",  name: "カンヨブ組合",            aliases: ["Kanyovu", "カニョブ"], country: "タンザニア", region: "Kigoma", farmId: null },
+    { id: "ent-uteungule",     type: "farm",     name: "ウテングル農園",          aliases: ["Utengule"], country: "タンザニア", region: "Mbeya", farmId: null },
+    { id: "ent-mlimani",       type: "station",  name: "ムリマニ・ンガラシ組合",  aliases: ["Mlimani Ngarashi"], country: "タンザニア", region: "Kilimanjaro", farmId: null }
   ],
 
   /*
@@ -114,6 +150,58 @@ window.DB = {
     { id: "prd-028", importerId: "imp-uminomukou", entityId: "ent-cgle-potosi",   name: "＜25年10月入港＞コロンビア CGLE ポトシ農園 ピンクブルボン ウォッシュ エクセルソ", url: "https://uminomukou.bcart.jp/list.php?c_id=33", status: "expected", process: "ウォッシュ", crop: "2025", note: "2025年10月入港予定・品種 Pink Bourbon", checked: "2026-07-03" },
     { id: "prd-029", importerId: "imp-uminomukou", entityId: "ent-las-margaritas", name: "コロンビア CGLE ラス・マルガリータス農園 CGLE-17 ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=33", status: "current", process: "ウォッシュ", crop: "", note: "品種 CGLE-17", checked: "2026-07-03" },
     { id: "prd-030", importerId: "imp-uminomukou", entityId: "ent-el-diviso",     name: "コロンビア ウィラ エルディビゾ ブルボン・アヒ アナエロビックウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=33", status: "carried", process: "アナエロビックウォッシュ", crop: "", note: "完売・品種 Bourbon Aji", checked: "2026-07-03" },
-    { id: "prd-031", importerId: "imp-uminomukou", entityId: "ent-la-hoya",       name: "コロンビア ナリーニョ ラ・ホーヤ農園 ピンクブルボン ナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=33", status: "current", process: "ナチュラル", crop: "", note: "品種 Pink Bourbon", checked: "2026-07-03" }
+    { id: "prd-031", importerId: "imp-uminomukou", entityId: "ent-la-hoya",       name: "コロンビア ナリーニョ ラ・ホーヤ農園 ピンクブルボン ナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=33", status: "current", process: "ナチュラル", crop: "", note: "品種 Pink Bourbon", checked: "2026-07-03" },
+
+    /* ---- 収集ラン #2: 海ノ向こうコーヒー（2026-07-03 取得） ---- */
+    /* グアテマラ (c_id=30) */
+    { id: "prd-032", importerId: "imp-uminomukou", entityId: "ent-el-molito",     name: "＜2023/2024＞グアテマラ エル・モリート農園 ゲイシャ ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=30", status: "current", process: "ウォッシュ", crop: "2023/2024", note: "品種 Geisha", checked: "2026-07-03" },
+    { id: "prd-033", importerId: "imp-uminomukou", entityId: "ent-esvin-vasquez", name: "グアテマラ ニューオリエンテ エスヴィン・バスケスさん マラゴジッペ ウォッシュ SHB 【オーロラプロジェクト】", url: "https://uminomukou.bcart.jp/list.php?c_id=30", status: "current", process: "ウォッシュ", crop: "", note: "品種 Maragogype・SHB", checked: "2026-07-03" },
+    /* コスタリカ (c_id=31) */
+    { id: "prd-034", importerId: "imp-uminomukou", entityId: "ent-fjo-salchi",    name: "コスタリカ ウエストバレー FJO サルチ農園 レセルバ・プレジデンテ ウォッシュ SHB EP", url: "https://uminomukou.bcart.jp/list.php?c_id=31", status: "current", process: "ウォッシュ", crop: "", note: "SHB EP", checked: "2026-07-03" },
+    { id: "prd-035", importerId: "imp-uminomukou", entityId: "ent-patalillo",     name: "コスタリカ パタリージョ農園 ウォッシュ SHB EP", url: "https://uminomukou.bcart.jp/list.php?c_id=31", status: "current", process: "ウォッシュ", crop: "", note: "", checked: "2026-07-03" },
+    { id: "prd-036", importerId: "imp-uminomukou", entityId: "ent-patalillo",     name: "コスタリカ パタリージョ農園 ハニー SHB EP", url: "https://uminomukou.bcart.jp/list.php?c_id=31", status: "current", process: "ハニー", crop: "", note: "", checked: "2026-07-03" },
+    { id: "prd-037", importerId: "imp-uminomukou", entityId: "ent-chaparral",     name: "コスタリカ チャパラル農園 ナチュラル SHB EP", url: "https://uminomukou.bcart.jp/list.php?c_id=31", status: "carried", process: "ナチュラル", crop: "", note: "完売", checked: "2026-07-03" },
+    /* ブラジル (c_id=32) */
+    { id: "prd-038", importerId: "imp-uminomukou", entityId: "ent-bela-vista",    name: "ブラジル 南ミナス ベラビスタ農園 ブルボンアマレロ パルプドナチュラル No.2", url: "https://uminomukou.bcart.jp/list.php?c_id=32", status: "current", process: "パルプドナチュラル", crop: "", note: "品種 Yellow Bourbon", checked: "2026-07-03" },
+    { id: "prd-039", importerId: "imp-uminomukou", entityId: "ent-vista-alegre",  name: "ブラジル ビスタアレグレ農園 パイナップルハニー ナチュラル No.2", url: "https://uminomukou.bcart.jp/list.php?c_id=32", status: "current", process: "ハニー/ナチュラル", crop: "", note: "", checked: "2026-07-03" },
+    { id: "prd-040", importerId: "imp-uminomukou", entityId: "ent-morro-alto",    name: "ブラジル マイクロロット 南ミナス モロアルト農園 ハロルドさんのコーヒー ウォッシュ No.2", url: "https://uminomukou.bcart.jp/list.php?c_id=32", status: "carried", process: "ウォッシュ", crop: "", note: "完売", checked: "2026-07-03" },
+    /* ルワンダ (c_id=61) */
+    { id: "prd-041", importerId: "imp-uminomukou", entityId: "ent-humure",        name: "ルワンダ Baho Coffee フムレ ウォッシングステーション ウォッシュ A", url: "https://uminomukou.bcart.jp/list.php?c_id=61", status: "carried", process: "ウォッシュ", crop: "", note: "完売・Baho Coffee 運営", checked: "2026-07-03" },
+    { id: "prd-042", importerId: "imp-uminomukou", entityId: "ent-ngoma",         name: "ルワンダ Baho Coffee ンゴマ ウォッシングステーション ナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=61", status: "carried", process: "ナチュラル", crop: "", note: "完売・Baho Coffee 運営", checked: "2026-07-03" },
+    { id: "prd-043", importerId: "imp-uminomukou", entityId: "ent-tuk",           name: "ルワンダ ウーマンコーヒー TUK農協 ウォッシュ A", url: "https://uminomukou.bcart.jp/list.php?c_id=61", status: "current", process: "ウォッシュ", crop: "新クロップ", note: "女性生産者プロジェクト", checked: "2026-07-03" },
+    { id: "prd-044", importerId: "imp-uminomukou", entityId: "ent-tuk",           name: "ルワンダ ウーマンコーヒー TUK農協 ハニー A", url: "https://uminomukou.bcart.jp/list.php?c_id=61", status: "carried", process: "ハニー", crop: "", note: "完売", checked: "2026-07-03" },
+    /* ブルンジ (c_id=164) */
+    { id: "prd-045", importerId: "imp-uminomukou", entityId: "ent-kajabure",      name: "ブルンジ カジャブーレ ウォッシングステーション ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=164", status: "current", process: "ウォッシュ", crop: "", note: "", checked: "2026-07-03" },
+    /* エルサルバドル (c_id=29) */
+    { id: "prd-046", importerId: "imp-uminomukou", entityId: "ent-san-ramon",     name: "エルサルバドル サンラモン農園 マイクロロット ウォッシュ SHG", url: "https://uminomukou.bcart.jp/list.php?c_id=29", status: "carried", process: "ウォッシュ", crop: "", note: "完売", checked: "2026-07-03" },
+    { id: "prd-047", importerId: "imp-uminomukou", entityId: "ent-puerto-arturo", name: "エルサルバドル プエルトアルトゥーロ農園 マイクロロット ナチュラル SHG", url: "https://uminomukou.bcart.jp/list.php?c_id=29", status: "carried", process: "ナチュラル", crop: "", note: "完売", checked: "2026-07-03" },
+    /* パナマ (c_id=40) */
+    { id: "prd-048", importerId: "imp-uminomukou", entityId: "ent-taramancas",    name: "＜2023/2024＞パナマ タラマンカス農園 ゲイシャ ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=40", status: "carried", process: "ウォッシュ", crop: "2023/2024", note: "完売・品種 Geisha", checked: "2026-07-03" },
+    /* インドネシア (c_id=17) */
+    { id: "prd-049", importerId: "imp-uminomukou", entityId: "ent-adwin",         name: "インドネシア アチェ アドウィンさん ロングベリー ウォッシュ G1", url: "https://uminomukou.bcart.jp/list.php?c_id=17", status: "current", process: "ウォッシュ", crop: "", note: "品種 Longberry", checked: "2026-07-03" },
+    { id: "prd-050", importerId: "imp-uminomukou", entityId: "ent-jabahal",       name: "インドネシア ジャバハル ナチュラル イチャ G1", url: "https://uminomukou.bcart.jp/list.php?c_id=17", status: "current", process: "ナチュラル", crop: "新作", note: "", checked: "2026-07-03" },
+    { id: "prd-051", importerId: "imp-uminomukou", entityId: "ent-simalen",       name: "インドネシア シマレン農園 ストロベリー インフューズド ファーメンテーション G1", url: "https://uminomukou.bcart.jp/list.php?c_id=17", status: "current", process: "インフューズド", crop: "", note: "", checked: "2026-07-03" },
+    /* タイ (c_id=14) */
+    { id: "prd-052", importerId: "imp-uminomukou", entityId: "ent-insrit",        name: "タイ ドイパンコン トンナム インスリットさん ケニアスタイル ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=14", status: "current", process: "ウォッシュ（ケニアスタイル）", crop: "", note: "", checked: "2026-07-03" },
+    { id: "prd-053", importerId: "imp-uminomukou", entityId: "ent-nawin",         name: "タイ メースアイ ナーウィンさん ケニアスタイル ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=14", status: "current", process: "ウォッシュ（ケニアスタイル）", crop: "", note: "在庫限り", checked: "2026-07-03" },
+    { id: "prd-054", importerId: "imp-uminomukou", entityId: "ent-sue",           name: "タイ レイジーマン スエさん ナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=14", status: "carried", process: "ナチュラル", crop: "", note: "完売", checked: "2026-07-03" },
+    { id: "prd-055", importerId: "imp-uminomukou", entityId: "ent-mae-lak",       name: "タイ ドイパンコン メーラーク イエローハニー", url: "https://uminomukou.bcart.jp/list.php?c_id=14", status: "carried", process: "イエローハニー", crop: "", note: "完売", checked: "2026-07-03" },
+    /* エクアドル (c_id=166) */
+    { id: "prd-056", importerId: "imp-uminomukou", entityId: "ent-eliza",         name: "エクアドル エリザ農園 ティピカメホラード アナエロビックウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "アナエロビックウォッシュ", crop: "", note: "品種 Typica Mejorado", checked: "2026-07-03" },
+    { id: "prd-057", importerId: "imp-uminomukou", entityId: "ent-eliza",         name: "エクアドル エリザ農園 ゲイシャ ダブルファーメンテッド アナエロビックウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "carried", process: "アナエロビックウォッシュ", crop: "", note: "完売・品種 Geisha", checked: "2026-07-03" },
+    { id: "prd-058", importerId: "imp-uminomukou", entityId: "ent-el-dorado-ec",  name: "エクアドル エル・ドラド農園 ウシュウシュ エクストラファーメンテッド アナエロビックウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "アナエロビックウォッシュ", crop: "", note: "品種 Wush Wush", checked: "2026-07-03" },
+    { id: "prd-059", importerId: "imp-uminomukou", entityId: "ent-lugmapata",     name: "エクアドル ルグマパタ農園 L1 ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "ウォッシュ", crop: "", note: "", checked: "2026-07-03" },
+    { id: "prd-060", importerId: "imp-uminomukou", entityId: "ent-cofradia",      name: "エクアドル コフラディア農園 シドラ アナエロビックナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "アナエロビックナチュラル", crop: "", note: "在庫限り・品種 Sidra", checked: "2026-07-03" },
+    { id: "prd-061", importerId: "imp-uminomukou", entityId: "ent-el-amarillo",   name: "エクアドル ガラパゴス エル・アマリージョ農園 ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "ウォッシュ", crop: "", note: "ガラパゴス産", checked: "2026-07-03" },
+    { id: "prd-062", importerId: "imp-uminomukou", entityId: "ent-vinka",         name: "エクアドル ビンカ農園 シドラ アナエロビックナチュラル", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "アナエロビックナチュラル", crop: "", note: "在庫限り・品種 Sidra", checked: "2026-07-03" },
+    { id: "prd-063", importerId: "imp-uminomukou", entityId: "ent-dolcecafe",     name: "エクアドル ドルチェカフェ農園 ハビエル・カストロさん シドラ ウォッシュ", url: "https://uminomukou.bcart.jp/list.php?c_id=166", status: "current", process: "ウォッシュ", crop: "", note: "品種 Sidra", checked: "2026-07-03" },
+    /* ペルー (c_id=42) */
+    { id: "prd-064", importerId: "imp-uminomukou", entityId: "ent-chirinos",      name: "【JAS認証】ペルー チリノス農協 ウォッシュ G1", url: "https://uminomukou.bcart.jp/list.php?c_id=42", status: "current", process: "ウォッシュ", crop: "", note: "JAS認証", checked: "2026-07-03" },
+    { id: "prd-065", importerId: "imp-uminomukou", entityId: "ent-chirinos",      name: "【JAS認証】ペルー チリノス農協 ゲイシャ ウォッシュ G1", url: "https://uminomukou.bcart.jp/list.php?c_id=42", status: "current", process: "ウォッシュ", crop: "", note: "JAS認証・品種 Geisha", checked: "2026-07-03" },
+    /* タンザニア (c_id=44) */
+    { id: "prd-066", importerId: "imp-uminomukou", entityId: "ent-congoni",       name: "タンザニア キリマンジャロ ンゴロンゴロ コンゴニ農園 アガワルファミリー ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "グレード AA", checked: "2026-07-03" },
+    { id: "prd-067", importerId: "imp-uminomukou", entityId: "ent-kanyobu",       name: "タンザニア キゴマ カンヨブ組合 ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "グレード AA", checked: "2026-07-03" },
+    { id: "prd-068", importerId: "imp-uminomukou", entityId: "ent-uteungule",     name: "タンザニア ンベヤ ウテングル農園 ナチュラル SC15UP", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ナチュラル", crop: "新クロップ", note: "", checked: "2026-07-03" },
+    { id: "prd-069", importerId: "imp-uminomukou", entityId: "ent-mlimani",       name: "【JAS認証】タンザニア キリマンジャロ ムリマニ・ンガラシ組合 ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "在庫限り・JAS認証", checked: "2026-07-03" }
   ]
 };
