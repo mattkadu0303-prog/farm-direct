@@ -112,13 +112,14 @@
   DB.importers.forEach(function (im) { IMPORTER_BY_ID[im.id] = im; });
   // 実体の検索キー（正規名 + 別名）
   var ENTITY_KEYS = DB.entities.map(function (e) {
-    return { ent: e, keys: [e.name].concat(e.aliases || []).map(normText).filter(Boolean) };
+    return { ent: e, keys: [e.name].concat(e.aliases || [], e.keywords || []).map(normText).filter(Boolean) };
   });
-  // 農園ID → 別名文字列（メイン検索のヒット対象に混ぜる）
+  // 農園ID → 別名・キーワード文字列（メイン検索のヒット対象に混ぜる）
   var ALIASES_BY_FARM = {};
   DB.entities.forEach(function (e) {
     if (e.farmId) {
-      ALIASES_BY_FARM[e.farmId] = (ALIASES_BY_FARM[e.farmId] || "") + " " + e.name + " " + (e.aliases || []).join(" ");
+      ALIASES_BY_FARM[e.farmId] = (ALIASES_BY_FARM[e.farmId] || "") + " " + e.name + " " +
+        (e.aliases || []).join(" ") + " " + (e.keywords || []).join(" ");
     }
   });
   function findEntities(q) {
@@ -459,8 +460,7 @@
       var prods = DB.products.filter(function (p) { return p.entityId === e.id; });
       var order = { current: 0, expected: 1, carried: 2, unknown: 3 };
       function rank(s) { return s in order ? order[s] : 9; }
-      prods.sort(function (a, b) { return rank(a.status) - rank(b.status); });
-      var rows = prods.length ? prods.map(function (p) {
+      function rowHTML(p) {
         var im = IMPORTER_BY_ID[p.importerId] || { name: "?", type: "", url: "" };
         return '<a class="ep-row" href="' + escHtml(p.url || im.url) + '" target="_blank" rel="noopener">' +
           '<span class="ep-imp">' + escHtml(im.name) + '<em>' + escHtml(im.type) + '</em></span>' +
@@ -469,7 +469,43 @@
             (p.checked ? '<em>' + escHtml(p.checked.slice(0, 7)) + '確認</em>' : '') + '</span>' +
           LINKOUT +
         '</a>';
-      }).join("") : '<p class="ep-empty">取扱インポーターは未登録です。判明し次第ここに追加されます。</p>';
+      }
+      // 年別取扱履歴: クロップ年（無ければ確認年）でグルーピング
+      var rows;
+      if (prods.length) {
+        var groups = {};
+        prods.forEach(function (p) {
+          var m = String(p.crop || "").match(/20\d{2}/);
+          var y = m ? m[0] : (p.checked ? p.checked.slice(0, 4) : "—");
+          (groups[y] = groups[y] || []).push(p);
+        });
+        var years = Object.keys(groups).sort().reverse();
+        years.forEach(function (y) { groups[y].sort(function (a, b) { return rank(a.status) - rank(b.status); }); });
+        var nowY = String(new Date().getFullYear());
+        var head = (years[0] !== "—" && years[0] < nowY)
+          ? '<div class="ep-year"><span class="ep-y">' + nowY + '</span><p class="ep-noresearch">未調査</p></div>'
+          : "";
+        rows = head + years.map(function (y) {
+          return '<div class="ep-year"><span class="ep-y">' + (y === "—" ? "年不明" : y) + '</span>' +
+            '<div class="ep-ylist">' + groups[y].map(rowHTML).join("") + '</div></div>';
+        }).join("");
+      } else {
+        rows = '<p class="ep-empty">取扱インポーターは未登録です。判明し次第ここに追加されます。</p>';
+      }
+      // オークション履歴（あれば）
+      var aucs = (DB.auctions || []).filter(function (a) { return a.entityId === e.id; })
+        .sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+      var aucHtml = aucs.length
+        ? '<div class="ep-auc"><span class="ep-auc-head">オークション履歴</span>' +
+          aucs.map(function (a) {
+            var inner = '<b>' + escHtml(String(a.year || "—")) + '</b><span>' + escHtml(a.lot || "—") +
+              ' ・ 落札: ' + escHtml(a.buyer || "—") + (a.price ? ' ・ ' + escHtml(a.price) : '') + '</span>';
+            return a.url
+              ? '<a class="ep-auc-row" href="' + escHtml(a.url) + '" target="_blank" rel="noopener">' + inner + LINKOUT + '</a>'
+              : '<div class="ep-auc-row">' + inner + '</div>';
+          }).join("") + '</div>'
+        : "";
+      rows += aucHtml;
       var farmBtn = e.farmId
         ? '<button class="ep-open" onclick="App.open(\'' + e.farmId + '\')">農園ページを開く ↗</button>'
         : "";

@@ -17,14 +17,27 @@
  *   expected = 今季入荷予定
  *   unknown  = 要確認
  *
- * ▼ AIによる収集を追加する場合
- *   1商品=1レコードで products に追記し、農園/精製所が entities に
- *   無ければ新規IDを発行して追加する。既存の実体には aliases を足す。
+ * ▼ AIによる収集を追加する場合（AI用メモ）
+ *   ・商品名だけで判断しない。説明文から農園名/ウォッシングステーションを抽出する
+ *   ・同一農園でも商品は別レコード（1商品=1レコード）
+ *   ・URLを必ず保存。在庫がなくても過去商品は保存（status: carried）
+ *   ・crop にクロップ年（例 "2025", "2023/2024"）を入れると年別取扱履歴に並ぶ
+ *   ・「確認済」は商品ページ等で実際に確認できたものだけ。推測は入れない
+ *   ・実体が entities に無ければ新規IDを発行、あれば aliases/keywords を足す
+ *
+ * ▼ 設計思想（最重要）
+ *   商品ではなく「農園」というエンティティを管理する。
+ *   農園に年別の取扱履歴（どの年に・どのインポーターが扱ったか）がぶら下がり、
+ *   農園名で検索するだけで 年別履歴・インポーター・商品ページ まで辿れる。
+ *
+ * ▼ v2 追加フィールド
+ *   entities.keywords … aliases 以外の検索語（生産者名・地区名・著名ロット名等）
+ *   auctions          … オークション履歴 { entityId, year, lot, buyer, price, url }
  * =========================================================================
  */
 window.DB = {
   meta: {
-    version: 1,
+    version: 2,
     updated: "2026-07-03",
     statusLabels: { current: "取扱中", carried: "取扱実績", expected: "入荷予定", unknown: "要確認" }
   },
@@ -38,7 +51,8 @@ window.DB = {
     { id: "imp-kuumuus",    name: "KUUMUUS COFFEE",     type: "ロースター",     url: "https://kuumuuscoffee.stores.jp/" },
     { id: "imp-rec",        name: "REC COFFEE",         type: "ロースター",     url: "https://rec-coffee.com/" },
     { id: "imp-ogawa",      name: "小川珈琲",           type: "ロースター",     url: "https://ogawa-pro.jp/" },
-    { id: "imp-ginga",      name: "銀河コーヒー",       type: "ロースター",     url: "https://shop.ginga.coffee/" }
+    { id: "imp-ginga",      name: "銀河コーヒー",       type: "ロースター",     url: "https://shop.ginga.coffee/" },
+    { id: "imp-wataru",     name: "ワタル",             type: "商社",           url: "https://specialtycoffee.wataru.co.jp/" }
   ],
 
   /*
@@ -54,7 +68,7 @@ window.DB = {
     { id: "ent-daterra",      type: "farm",    name: "Daterra",          aliases: ["ダテーラ", "ダテラ", "Daterra Coffee"], country: "ブラジル", region: "Cerrado Mineiro", farmId: "daterra" },
     { id: "ent-gesha-village", type: "farm",   name: "Gesha Village",    aliases: ["ゲシャビレッジ", "ゲシャ・ビレッジ", "ゲイシャビレッジ"], country: "エチオピア", region: "West Omo", farmId: "gesha-village" },
     { id: "ent-las-lajas",    type: "farm",    name: "Finca Las Lajas",  aliases: ["ラスラハス", "ラス・ラハス"], country: "コスタリカ", region: "Alajuela / Sabanilla", farmId: "las-lajas" },
-    { id: "ent-esmeralda",    type: "farm",    name: "Hacienda La Esmeralda", aliases: ["エスメラルダ", "ラ・エスメラルダ"], country: "パナマ", region: "Chiriquí / Boquete", farmId: "hacienda-la-esmeralda" },
+    { id: "ent-esmeralda",    type: "farm",    name: "Hacienda La Esmeralda", aliases: ["エスメラルダ", "ラ・エスメラルダ", "Esmeralda"], keywords: ["Peterson", "Peterson Family", "Panama Geisha", "Jaramillo", "Cañas Verdes", "El Velo"], country: "パナマ", region: "Chiriquí / Boquete", farmId: "hacienda-la-esmeralda" },
     { id: "ent-kiawamururu",  type: "station", name: "Kiawamururu",      aliases: ["キアワムルル"], country: "ケニア", region: "Nyeri", farmId: "kiawamururu" },
 
     /* ---- 収集ラン #1: 海ノ向こうコーヒー掲載分より（2026-07-03） ---- */
@@ -202,6 +216,18 @@ window.DB = {
     { id: "prd-066", importerId: "imp-uminomukou", entityId: "ent-congoni",       name: "タンザニア キリマンジャロ ンゴロンゴロ コンゴニ農園 アガワルファミリー ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "グレード AA", checked: "2026-07-03" },
     { id: "prd-067", importerId: "imp-uminomukou", entityId: "ent-kanyobu",       name: "タンザニア キゴマ カンヨブ組合 ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "グレード AA", checked: "2026-07-03" },
     { id: "prd-068", importerId: "imp-uminomukou", entityId: "ent-uteungule",     name: "タンザニア ンベヤ ウテングル農園 ナチュラル SC15UP", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ナチュラル", crop: "新クロップ", note: "", checked: "2026-07-03" },
-    { id: "prd-069", importerId: "imp-uminomukou", entityId: "ent-mlimani",       name: "【JAS認証】タンザニア キリマンジャロ ムリマニ・ンガラシ組合 ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "在庫限り・JAS認証", checked: "2026-07-03" }
+    { id: "prd-069", importerId: "imp-uminomukou", entityId: "ent-mlimani",       name: "【JAS認証】タンザニア キリマンジャロ ムリマニ・ンガラシ組合 ウォッシュ AA", url: "https://uminomukou.bcart.jp/list.php?c_id=44", status: "current", process: "ウォッシュ", crop: "", note: "在庫限り・JAS認証", checked: "2026-07-03" },
+
+    /* ---- 年別取扱履歴: Hacienda La Esmeralda（農園データテンプレート v1 より・確認済のみ） ---- */
+    { id: "prd-070", importerId: "imp-wataru", entityId: "ent-esmeralda", name: "Private Collection 等", url: "", status: "carried", process: "", crop: "2025", note: "ロット: Regular", checked: "2026-07" },
+    { id: "prd-071", importerId: "imp-typica", entityId: "ent-esmeralda", name: "ロット販売", url: "", status: "carried", process: "", crop: "2025", note: "ロット: Direct Trade", checked: "2026-07" },
+    { id: "prd-072", importerId: "imp-wataru", entityId: "ent-esmeralda", name: "Esmeralda", url: "", status: "carried", process: "", crop: "2024", note: "ロット: Regular", checked: "2026-07" }
+  ],
+
+  /*
+   * オークション履歴（確認できたもののみ）
+   */
+  auctions: [
+    { id: "auc-001", entityId: "ent-esmeralda", year: 2024, lot: "GW-01 ほか", buyer: "Julith Coffee ほか", country: "", price: "", url: "https://auction.haciendaesmeralda.com/" }
   ]
 };
