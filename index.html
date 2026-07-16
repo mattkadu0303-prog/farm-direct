@@ -37,7 +37,7 @@
       <p>世界の生豆生産者のプロフィールと SNS 連絡先を一箇所に。気になる農園に、その場からコンタクト。</p>
       <div class="searchbar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
-        <input id="search" type="text" placeholder="農園名・生産者・地域・品種で検索" autocomplete="off" />
+        <input id="search" type="text" placeholder="農園・精製所・品種・お店で検索（例: チェルチェレ）" autocomplete="off" />
         <button class="clear" id="search-clear" style="display:none" aria-label="検索をクリア" onclick="App.clearSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <kbd aria-hidden="true">/</kbd>
         <button class="go" onclick="App.focusSearch()">検索</button>
@@ -74,6 +74,7 @@
         </div>
       </div>
     </div>
+    <div id="entity-result"></div>
     <div class="active-filters" id="active-filters"></div>
     <div class="grid" id="grid"></div>
     <div id="map-wrap" style="display:none;"><div id="map"></div></div>
@@ -95,6 +96,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <script src="data/farms.js"></script>
+  <script src="data/db.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

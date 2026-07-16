@@ -103,6 +103,33 @@
     "1511537190424-bbbab87ac5eb",
     "1459755486867-b55449bb39ff"
   ];
+  // ---- リレーショナルDB（data/db.js）: 実体×インポーター横断検索 ----
+  var DB = window.DB || { meta: { statusLabels: {} }, importers: [], entities: [], products: [] };
+  function normText(s) {
+    return String(s || "").toLowerCase().replace(/[\s　・･]/g, "");
+  }
+  var IMPORTER_BY_ID = {};
+  DB.importers.forEach(function (im) { IMPORTER_BY_ID[im.id] = im; });
+  // 実体の検索キー（正規名 + 別名）
+  var ENTITY_KEYS = DB.entities.map(function (e) {
+    return { ent: e, keys: [e.name].concat(e.aliases || []).map(normText).filter(Boolean) };
+  });
+  // 農園ID → 別名文字列（メイン検索のヒット対象に混ぜる）
+  var ALIASES_BY_FARM = {};
+  DB.entities.forEach(function (e) {
+    if (e.farmId) {
+      ALIASES_BY_FARM[e.farmId] = (ALIASES_BY_FARM[e.farmId] || "") + " " + e.name + " " + (e.aliases || []).join(" ");
+    }
+  });
+  function findEntities(q) {
+    var nq = normText(q);
+    if (nq.length < 2) return [];
+    return ENTITY_KEYS.filter(function (rec) {
+      return rec.keys.some(function (k) { return k.indexOf(nq) >= 0 || (nq.length >= 3 && nq.indexOf(k) >= 0); });
+    }).map(function (rec) { return rec.ent; });
+  }
+  var ENTITY_TYPE_LABEL = { farm: "農園", station: "精製所", producer: "生産者" };
+
   function photoOf(f, w) {
     var src = f.photo;
     if (!src) {
@@ -280,8 +307,9 @@
                    (f.importersJP || []).join(" "),
                    (f.awards || []).join(" "),
                    (f.buyers || []).map(function (b) { return b.name; }).join(" "),
-                   ((window.FARM_STORIES || {})[f.id] || "")].join(" ").toLowerCase();
-        if (hay.indexOf(q) < 0) return false;
+                   ((window.FARM_STORIES || {})[f.id] || ""),
+                   (ALIASES_BY_FARM[f.id] || "")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0 && normText(hay).indexOf(normText(q)) < 0) return false;
       }
       return true;
     });
@@ -370,6 +398,7 @@
   function render() {
     state.sort = document.getElementById("sort").value;
     renderActiveFilters();
+    renderEntityPanel();
     var sc = document.getElementById("search-clear");
     if (sc) sc.style.display = state.q ? "" : "none";
     var list = filtered();
@@ -416,6 +445,46 @@
     for (var i = 0; i < grid.children.length; i++) {
       grid.children[i].style.animationDelay = Math.min(i, 12) * 35 + "ms";
     }
+  }
+
+  // ---- 実体検索パネル（農園/精製所 → 取扱インポーター） ----
+  function renderEntityPanel() {
+    var el = document.getElementById("entity-result");
+    if (!el) return;
+    if (state.view !== "all" || !state.q.trim()) { el.innerHTML = ""; return; }
+    var ents = findEntities(state.q).slice(0, 2);
+    if (!ents.length) { el.innerHTML = ""; return; }
+    var labels = (DB.meta && DB.meta.statusLabels) || {};
+    el.innerHTML = ents.map(function (e) {
+      var prods = DB.products.filter(function (p) { return p.entityId === e.id; });
+      var order = { current: 0, expected: 1, carried: 2, unknown: 3 };
+      function rank(s) { return s in order ? order[s] : 9; }
+      prods.sort(function (a, b) { return rank(a.status) - rank(b.status); });
+      var rows = prods.length ? prods.map(function (p) {
+        var im = IMPORTER_BY_ID[p.importerId] || { name: "?", type: "", url: "" };
+        return '<a class="ep-row" href="' + escHtml(p.url || im.url) + '" target="_blank" rel="noopener">' +
+          '<span class="ep-imp">' + escHtml(im.name) + '<em>' + escHtml(im.type) + '</em></span>' +
+          '<span class="ep-prod">' + escHtml(p.name) + (p.note ? '<em>' + escHtml(p.note) + '</em>' : '') + '</span>' +
+          '<span class="ep-status ' + p.status + '">' + escHtml(labels[p.status] || p.status) +
+            (p.checked ? '<em>' + escHtml(p.checked.slice(0, 7)) + '確認</em>' : '') + '</span>' +
+          LINKOUT +
+        '</a>';
+      }).join("") : '<p class="ep-empty">取扱インポーターは未登録です。判明し次第ここに追加されます。</p>';
+      var farmBtn = e.farmId
+        ? '<button class="ep-open" onclick="App.open(\'' + e.farmId + '\')">農園ページを開く ↗</button>'
+        : "";
+      return '<section class="entity-panel">' +
+        '<div class="ep-head">' +
+          '<div>' +
+            '<span class="ep-type">' + (ENTITY_TYPE_LABEL[e.type] || e.type) + '</span>' +
+            '<h3 class="ep-name">' + escHtml(e.name) + '</h3>' +
+            '<p class="ep-meta">' + escHtml(e.country) + ' ・ ' + escHtml(e.region) +
+              ((e.aliases || []).length ? ' <span class="ep-alias">別名: ' + escHtml(e.aliases.join(" / ")) + '</span>' : '') + '</p>' +
+          '</div>' + farmBtn +
+        '</div>' +
+        '<div class="ep-rows">' + rows + '</div>' +
+      '</section>';
+    }).join("");
   }
 
   // ---- 取扱先の逆引きビュー（ビアバーのタップ検索的な、お店→農園の逆引き） ----
